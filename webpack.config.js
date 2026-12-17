@@ -3,12 +3,14 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = {
   entry: "./src/index.js",
-  mode: "development",
+
+  mode: "production",
+
   module: {
     rules: [
       {
         test: /\.(js|jsx)$/,
-        exclude: /(node_modules)/,
+        exclude: /node_modules/,
         use: {
           loader: "babel-loader",
           options: {
@@ -25,22 +27,22 @@ module.exports = {
       },
       {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
-        type: "asset/resource",
+        type: "asset/resource"
       }
     ]
   },
+
   resolve: {
     extensions: [".js", ".jsx"]
   },
+
   output: {
     path: path.resolve(__dirname, "build"),
     filename: "bundle.js",
-    publicPath: "/"
+    publicPath: "/",
+    clean: true
   },
-  devServer: {
-    port: 3000,
-    historyApiFallback: true
-  },
+
   plugins: [
     new HtmlWebpackPlugin({
       template: "./public/index.html"
